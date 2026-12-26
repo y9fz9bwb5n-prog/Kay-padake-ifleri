@@ -16,9 +16,9 @@ The young explorer wakes up on a sunny island beach, follows a jungle path, disc
 1. On a supported computer, install Unity Hub and Unity 6.
 2. Create a **3D (URP)** project.
 3. Copy the repository's `Assets` folder into the Unity project.
-4. Follow `Docs/FIRST_LEVEL.md` for scene setup.
-5. Add a CharacterController to the player, assign the camera target and connect the UI joystick.
-6. Build and test on Android/iOS.
+4. Wait for scripts to compile, then choose **Kayip Ada > Build Gizemli Sahil Scene** from the Unity menu.
+5. Open `Assets/Scenes/GizemliSahil.unity` and press Play to test the greybox prototype.
+6. Follow `Docs/BUILD_AND_TEST.md` for input settings and mobile build preparation.
 
 **Important:** Unity Editor does not run natively on iPhone. You can manage this repository from your iPhone, but compiling and testing the Unity game requires a supported computer or a configured cloud-build workflow.
 
@@ -28,4 +28,4 @@ The young explorer wakes up on a sunny island beach, follows a jungle path, disc
 - `Assets/Scripts/Quest`: first objective and save data
 - `Docs`: level design and setup notes
 
-This repository starts with the project plan and initial code foundation. Art, animations, audio, prefabs and final scene assembly are subsequent milestones.
+This repository contains the project plan, player movement, follow camera, touch joystick, clue/treasure quest logic, local save and an Editor tool that generates the first greybox scene. Polished art, animations, audio, final prefabs, device QA and store packaging remain future milestones.
