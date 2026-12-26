@@ -91,17 +91,24 @@ public static class IslandSceneBuilder
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        canvasObject.AddComponent<SafeAreaFitter>();
         scaler.referenceResolution = new Vector2(1080, 1920);
 
-        var quest = CreateText(canvasObject.transform, "Quest Text", "Görev: Sahili keşfet ve ilk ipucunu bul.", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -90), new Vector2(900, 110), 34, TextAnchor.MiddleCenter);
+        var safeAreaObject = CreateUIElement("Safe Area", canvasObject.transform);
+        var safeAreaRect = safeAreaObject.GetComponent<RectTransform>();
+        safeAreaRect.anchorMin = Vector2.zero;
+        safeAreaRect.anchorMax = Vector2.one;
+        safeAreaRect.offsetMin = Vector2.zero;
+        safeAreaRect.offsetMax = Vector2.zero;
+        safeAreaObject.AddComponent<SafeAreaFitter>();
+
+        var quest = CreateText(safeAreaObject.transform, "Quest Text", "Görev: Sahili keşfet ve ilk ipucunu bul.", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -90), new Vector2(900, 110), 34, TextAnchor.MiddleCenter);
         var questManagerObject = new GameObject("Quest Manager");
         var questManager = questManagerObject.AddComponent<QuestManager>();
         SetObjectReference(questManager, "questText", quest);
         SetObjectReference(clue.GetComponent<QuestTrigger>(), "questManager", questManager);
         SetObjectReference(chest.GetComponent<QuestTrigger>(), "questManager", questManager);
 
-        var joystickBg = CreateUIElement("Joystick Background", canvasObject.transform);
+        var joystickBg = CreateUIElement("Joystick Background", safeAreaObject.transform);
         var bgRect = joystickBg.GetComponent<RectTransform>();
         bgRect.anchorMin = new Vector2(0, 0);
         bgRect.anchorMax = new Vector2(0, 0);
