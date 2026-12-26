@@ -29,7 +29,8 @@ namespace KayipAdaKasifleri
             Vector2 halfSize = background.rect.size * 0.5f;
             if (halfSize.x <= 0f || halfSize.y <= 0f) return;
 
-            Vector2 normalized = new Vector2(localPoint.x / halfSize.x, localPoint.y / halfSize.y);
+            Vector2 centeredPoint = localPoint - background.rect.center;
+            Vector2 normalized = new Vector2(centeredPoint.x / halfSize.x, centeredPoint.y / halfSize.y);
             Value = Vector2.ClampMagnitude(normalized, 1f);
             handle.anchoredPosition = new Vector2(Value.x * halfSize.x, Value.y * halfSize.y) * handleRange;
         }
