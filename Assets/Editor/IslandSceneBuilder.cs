@@ -103,6 +103,7 @@ public static class IslandSceneBuilder
 
         var quest = CreateText(safeAreaObject.transform, "Quest Text", "Görev: Sahili keşfet ve ilk ipucunu bul.", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -90), new Vector2(900, 110), 34, TextAnchor.MiddleCenter);
         var questManagerObject = new GameObject("Quest Manager");
+        questManagerObject.AddComponent<MobileGameSettings>();
         var questManager = questManagerObject.AddComponent<QuestManager>();
         SetObjectReference(questManager, "questText", quest);
         SetObjectReference(clue.GetComponent<QuestTrigger>(), "questManager", questManager);
