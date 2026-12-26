@@ -10,13 +10,12 @@ Oyuncu sahilde uyanır. Ekrandaki kısa yönlendirmeyi takip ederek palmiye ağa
 4. **Hazine:** Sandık alanına girince bölüm tamamlanır ve ilerleme yerel olarak kaydedilir.
 
 ## Unity sahne kurulumu
-1. Unity 6'da 3D URP projesi oluştur.
-2. Sahneye zemin, deniz, kum, palmiye ve kaya modelleri yerleştir.
-3. Player adında boş nesne oluştur; CharacterController ve PlayerMovement ekle.
-4. Main Camera'ya ThirdPersonCamera ekle; target alanına Player nesnesini ata.
-5. Canvas içine joystick arka planı ve kolu oluştur; VirtualJoystick bileşenini arka plan nesnesine ekle. Joystick alanını PlayerMovement.joystick alanına bağla.
-6. Patika ipucu ve sandık için Collider ekle, Is Trigger seçeneğini aç; ilgili nesnelere QuestTrigger ekle. İlkine `Clue`, sandığa `Treasure` yaz.
-7. Sahneye QuestManager ekle ve HUD metin alanını bağla.
+1. Unity Hub'da Unity 6 ile **Universal 3D (URP)** proje şablonunu seç. URP şablonu render pipeline ayarlarını otomatik kurar.
+2. Depodaki `Assets` klasörünü Unity projesine kopyala.
+3. Unity derlemeyi bitirdikten sonra üst menüden **Kayip Ada > Build Gizemli Sahil Scene** komutunu çalıştır.
+4. Oluşturulan `Assets/Scenes/GizemliSahil.unity` sahnesini aç ve Play'e bas.
+5. Mobil dokunmatik arayüz testi için Game penceresini telefon çözünürlüğüne yakın dikey bir en-boy oranına ayarla.
+6. Ayrıntılı giriş sistemi ve cihaz derleme notları için `Docs/BUILD_AND_TEST.md` dosyasını izle.
 
 ## Mobil arayüz
 - Sol alt: hareket joystick'i.
