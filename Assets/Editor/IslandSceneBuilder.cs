@@ -48,6 +48,8 @@ public static class IslandSceneBuilder
         player.name = "Player";
         player.transform.position = new Vector3(0, 1.15f, -7f);
         player.GetComponent<Renderer>().sharedMaterial = MakeMaterial(new Color(0.95f, 0.42f, 0.16f));
+        var oldCapsuleCollider = player.GetComponent<CapsuleCollider>();
+        if (oldCapsuleCollider != null) Object.DestroyImmediate(oldCapsuleCollider);
         var controller = player.AddComponent<CharacterController>();
         controller.height = 2f;
         controller.radius = 0.42f;
@@ -68,8 +70,9 @@ public static class IslandSceneBuilder
 
         // Treasure chest: base and lid
         var chest = CreatePrimitive("Treasure Chest", PrimitiveType.Cube, new Vector3(0, 0.25f, 7f), new Vector3(1.35f, 0.65f, 0.85f), new Color(0.38f, 0.19f, 0.08f));
-        CreatePrimitive("Chest Gold Band", PrimitiveType.Cube, new Vector3(0, 0.27f, 7f), new Vector3(1.4f, 0.12f, 0.9f), new Color(1f, 0.68f, 0.12f));
-        var chestTrigger = chest.AddComponent<BoxCollider>();
+        var goldBand = CreatePrimitive("Chest Gold Band", PrimitiveType.Cube, new Vector3(0, 0.27f, 7f), new Vector3(1.4f, 0.12f, 0.9f), new Color(1f, 0.68f, 0.12f));
+        Object.DestroyImmediate(goldBand.GetComponent<Collider>());
+        var chestTrigger = chest.GetComponent<BoxCollider>();
         chestTrigger.isTrigger = true;
         chestTrigger.size = new Vector3(1.5f, 1.8f, 1.5f);
         chest.AddComponent<QuestTrigger>();
@@ -113,7 +116,9 @@ public static class IslandSceneBuilder
         handleRect.anchorMax = new Vector2(0.5f, 0.5f);
         handleRect.pivot = new Vector2(0.5f, 0.5f);
         handleRect.sizeDelta = new Vector2(100, 100);
-        handle.AddComponent<Image>().color = new Color(1, 1, 1, 0.8f);
+        var handleImage = handle.AddComponent<Image>();
+        handleImage.color = new Color(1, 1, 1, 0.8f);
+        handleImage.raycastTarget = false;
 
         var joystick = joystickBg.AddComponent<VirtualJoystick>();
         SetObjectReference(joystick, "background", bgRect);
