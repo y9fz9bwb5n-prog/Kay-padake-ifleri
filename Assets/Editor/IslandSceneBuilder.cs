@@ -91,6 +91,7 @@ public static class IslandSceneBuilder
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        canvasObject.AddComponent<SafeAreaFitter>();
         scaler.referenceResolution = new Vector2(1080, 1920);
 
         var quest = CreateText(canvasObject.transform, "Quest Text", "Görev: Sahili keşfet ve ilk ipucunu bul.", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -90), new Vector2(900, 110), 34, TextAnchor.MiddleCenter);
